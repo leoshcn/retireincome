@@ -107,3 +107,36 @@ Planned, built, tested, Docker-deployed, and published Shanghai enterprise emplo
 ### Status
 
 [OK] **Completed**
+
+
+## Session 4: 增加用其他 AI Agent 校验计算规则功能
+<!-- trellis-session: v=2 fp=84b4c11a039159cf -->
+
+**Date**: 2026-12-16
+**Task**: 增加用其他 AI Agent 校验计算规则功能
+**Branch**: `main`
+
+### Summary
+
+实现纯前端 Markdown 计算规则导出与预览弹窗，支持隐私优先默认仅导出系统规则并可选附带个人参数复算，同步更新 frontend 规格文档
+
+### Main Changes
+
+- 新增 src/utils/ruleVerificationExport.ts 动态读取 constants.ts 常量并生成结构化联网核验 Prompt
+- 新增 src/components/RuleVerifyModal.tsx 并在 Header 与口径说明卡片接入双入口
+- 补充 4 个单元测试并同步更新 .trellis/spec/frontend/directory-structure.md
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `70cffe4` | feat: add AI agent calculation rule verification export |
+| `b677043` | docs(spec): document AI rule verification export sync boundary |
+
+### Testing
+
+- [OK] npm run typecheck / lint / test (20 passed) / build 全部通过
+
+### Status
+
+[OK] **Completed**
