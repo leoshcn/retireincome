@@ -7,6 +7,7 @@ import {
 } from '../domain/constants';
 import type { CalculatorInput, EmployeeCategory, PensionScenarioResult } from '../domain/types';
 import { formatAge, formatCny } from '../utils/format';
+import { NumericInput } from './NumericInput';
 
 interface InputFormProps {
   input: CalculatorInput;
@@ -30,19 +31,6 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
     input.currentShanghaiBase * input.flexContributionTier * 0.2,
   );
 
-  const handleNumberChange = (
-    key: keyof CalculatorInput,
-    raw: string,
-    fallback = 0,
-  ) => {
-    const num = Number(raw);
-    if (!Number.isNaN(num)) {
-      onUpdate(key, num as never);
-    } else if (raw === '') {
-      onUpdate(key, fallback as never);
-    }
-  };
-
   return (
     <div className="space-y-5">
       {/* Section 1: Personal & Retirement Policy */}
@@ -56,14 +44,11 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
             >
               出生年份
             </label>
-            <input
+            <NumericInput
               id="birthYear"
-              type="number"
-              inputMode="numeric"
-              min={1950}
-              max={2010}
               value={input.birthYear}
-              onChange={(e) => handleNumberChange('birthYear', e.target.value, 1990)}
+              fallback={1990}
+              onValueChange={(v) => onUpdate('birthYear', v)}
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none sm:text-sm"
             />
           </div>
@@ -136,16 +121,12 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
           </label>
           {input.useCustomRetirementAge && (
             <div className="mt-2.5 flex items-center gap-3">
-              <input
-                type="number"
-                min={40}
-                max={70}
-                step={0.5}
+              <NumericInput
+                allowDecimal
                 value={input.customRetirementAgeYears}
-                onChange={(e) =>
-                  handleNumberChange('customRetirementAgeYears', e.target.value, 60)
-                }
-                className="w-28 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                fallback={60}
+                onValueChange={(v) => onUpdate('customRetirementAgeYears', v)}
+                className="w-28 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-base text-slate-900 focus:border-blue-500 focus:outline-none sm:text-sm"
               />
               <span className="text-xs text-slate-500">
                 岁（计发月数：{primaryResult.divisorMonths} 个月）
@@ -170,17 +151,11 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
             >
               累计缴费月数（月）
             </label>
-            <input
+            <NumericInput
               id="pastContributionMonths"
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={600}
-              step={1}
               value={input.pastContributionMonths}
-              onChange={(e) =>
-                handleNumberChange('pastContributionMonths', e.target.value, 0)
-              }
+              fallback={0}
+              onValueChange={(v) => onUpdate('pastContributionMonths', v)}
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none sm:text-sm"
             />
             <p className="mt-1 text-[11px] text-slate-500">
@@ -196,16 +171,12 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
             >
               养老金本息总额（元）
             </label>
-            <input
+            <NumericInput
               id="currentAccountBalance"
-              type="number"
-              inputMode="decimal"
-              min={0}
-              step={1000}
+              allowDecimal
               value={input.currentAccountBalance}
-              onChange={(e) =>
-                handleNumberChange('currentAccountBalance', e.target.value, 0)
-              }
+              fallback={0}
+              onValueChange={(v) => onUpdate('currentAccountBalance', v)}
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none sm:text-sm"
             />
             <p className="mt-1 text-[11px] text-slate-500">
@@ -255,16 +226,12 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
           >
             当前企业月缴费基数（元/月）
           </label>
-          <input
+          <NumericInput
             id="enterpriseMonthlyBase"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step={500}
+            allowDecimal
             value={input.enterpriseMonthlyBase}
-            onChange={(e) =>
-              handleNumberChange('enterpriseMonthlyBase', e.target.value, minCurrentBase)
-            }
+            fallback={minCurrentBase}
+            onValueChange={(v) => onUpdate('enterpriseMonthlyBase', v)}
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none sm:text-sm"
           />
           <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-xs text-slate-500">
@@ -346,16 +313,11 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
               >
                 计划转为灵活就业的年份
               </label>
-              <input
+              <NumericInput
                 id="flexTransitionYear"
-                type="number"
-                inputMode="numeric"
-                min={input.currentYear}
-                max={2080}
                 value={input.flexTransitionYear}
-                onChange={(e) =>
-                  handleNumberChange('flexTransitionYear', e.target.value, input.currentYear)
-                }
+                fallback={input.currentYear}
+                onValueChange={(v) => onUpdate('flexTransitionYear', v)}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm"
               />
               <p className="mt-1 text-xs text-slate-500">
@@ -439,16 +401,13 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
               >
                 当年计发基数（元/月）
               </label>
-              <input
+              <NumericInput
                 id="currentShanghaiBase"
-                type="number"
-                min={1000}
-                step={100}
+                allowDecimal
                 value={input.currentShanghaiBase}
-                onChange={(e) =>
-                  handleNumberChange('currentShanghaiBase', e.target.value, 12577)
-                }
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                fallback={12577}
+                onValueChange={(v) => onUpdate('currentShanghaiBase', v)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-base text-slate-900 focus:border-blue-500 focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -459,20 +418,13 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
               >
                 社平工资年涨幅（%）
               </label>
-              <input
+              <NumericInput
                 id="wageGrowthRate"
-                type="number"
-                min={0}
-                max={15}
-                step={0.5}
+                allowDecimal
                 value={Number((input.wageGrowthRate * 100).toFixed(2))}
-                onChange={(e) => {
-                  const pct = Number(e.target.value);
-                  if (!Number.isNaN(pct)) {
-                    onUpdate('wageGrowthRate', pct / 100);
-                  }
-                }}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                fallback={0}
+                onValueChange={(pct) => onUpdate('wageGrowthRate', pct / 100)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-base text-slate-900 focus:border-blue-500 focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -483,20 +435,13 @@ export function InputForm({ input, primaryResult, onUpdate }: InputFormProps) {
               >
                 个人账户记账利率（%）
               </label>
-              <input
+              <NumericInput
                 id="accountInterestRate"
-                type="number"
-                min={0}
-                max={15}
-                step={0.5}
+                allowDecimal
                 value={Number((input.accountInterestRate * 100).toFixed(2))}
-                onChange={(e) => {
-                  const pct = Number(e.target.value);
-                  if (!Number.isNaN(pct)) {
-                    onUpdate('accountInterestRate', pct / 100);
-                  }
-                }}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                fallback={0}
+                onValueChange={(pct) => onUpdate('accountInterestRate', pct / 100)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-base text-slate-900 focus:border-blue-500 focus:outline-none sm:text-sm"
               />
             </div>
           </div>
