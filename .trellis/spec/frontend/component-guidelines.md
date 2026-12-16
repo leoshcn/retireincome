@@ -54,6 +54,7 @@ Questions to answer:
 
 ## Common Mistakes
 
-<!-- Component-related mistakes your team has made -->
+### 受控数字输入框在移动端删到最后一位时回弹为无法删除的 `0`
 
-(To be filled by the team)
+- **不要**直接将 `<input type="number" value={numericState} />` 与 `Number(e.target.value)` 绑定：`Number("") === 0` 会导致用户退格删空最后一位时立即被写回 `0`，在手机端形成无法删除的 `0`（且小数点中间态如 `"3."` 易异常）。
+- **应当**使用 [NumericInput.tsx](file:///home/t3/.t3/projects/retireincome/src/components/NumericInput.tsx)（配合 [numericInput.ts](file:///home/t3/.t3/projects/retireincome/src/utils/numericInput.ts)）：聚焦期间维护字符串草稿 `draft` 允许 `""` 与小数中间态，失焦（`onBlur`）时再按 `fallback` 兜底，非聚焦时自动同步外部 `value`。
