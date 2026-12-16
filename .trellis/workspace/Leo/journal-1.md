@@ -74,3 +74,36 @@ Planned, built, tested, Docker-deployed, and published Shanghai enterprise emplo
 ### Next Steps
 
 - 首次 GitHub Actions 推送成功后，在 GitHub Packages 将 retireincome 设为 Public
+
+
+## Session 3: 修复移动端数字输入框退格残留无法删除 0 的问题
+<!-- trellis-session: v=2 fp=eb4ac4c4ad4b90cd -->
+
+**Date**: 2026-12-16
+**Task**: 修复移动端数字输入框退格残留无法删除 0 的问题
+**Branch**: `main`
+
+### Summary
+
+引入受控草稿态 NumericInput 组件，修复手机端删除最后一位数字时因 Number('')===0 立即回弹为无法删除 0 的 bug
+
+### Main Changes
+
+- 新增 src/utils/numericInput.ts：提供草稿校验、解析与失焦兜底纯函数
+- 新增 src/components/NumericInput.tsx：聚焦期维护字符串 draft 允许清空与小数中间态，失焦按 fallback 兜底，非聚焦自动同步外部 value
+- 重构 src/components/InputForm.tsx 全部 9 个数字输入框为 NumericInput，补充单元测试并沉淀规范至 .trellis/spec/frontend/component-guidelines.md
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `f29cea1` | fix: allow clearing numeric inputs on mobile without undeletable 0 |
+| `71381ec` | docs(spec): document NumericInput convention for mobile clearing bug |
+
+### Testing
+
+- [OK] npm test (3 files / 16 passed)、npm run typecheck、npm run lint、npm run build 全部通过
+
+### Status
+
+[OK] **Completed**
