@@ -1,51 +1,10 @@
 # State Management
 
-> How state is managed in this project.
+> Local state and browser persistence conventions for `retireincome`.
 
----
+## Calculator State & `localStorage` Persistence
 
-## Overview
-
-<!--
-Document your project's state management conventions here.
-
-Questions to answer:
-- What state management solution do you use?
-- How is local vs global state decided?
-- How do you handle server state?
-- What are the patterns for derived state?
--->
-
-(To be filled by the team)
-
----
-
-## State Categories
-
-<!-- Local state, global state, server state, URL state -->
-
-(To be filled by the team)
-
----
-
-## When to Use Global State
-
-<!-- Criteria for promoting state to global -->
-
-(To be filled by the team)
-
----
-
-## Server State
-
-<!-- How server data is cached and synchronized -->
-
-(To be filled by the team)
-
----
-
-## Common Mistakes
-
-<!-- State management mistakes your team has made -->
-
-(To be filled by the team)
+- **Hook**: `src/hooks/usePersistedCalculator.ts`
+- **Storage Key**: `shanghai_pension_mvp_v1` (versioned key to avoid breaking changes on schema updates)
+- **Sanitization Rule**: Always merge parsed JSON over `DEFAULT_CALCULATOR_INPUT` and validate every numeric field with `Number.isFinite(...)` and enum fields against allowed literals. Corrupted or partial `localStorage` data must fall back to defaults without throwing or producing `NaN`.
+- **Derived State**: Compute `PensionCalculationReport` via `useMemo(() => calculatePensionReport(input), [input])` in `App.tsx`; never store derived calculation outputs in React state or `localStorage`.
