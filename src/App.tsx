@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Calculator, ChevronDown, RotateCcw, Share2 } from 'lucide-react';
+import { Calculator, ChevronDown, RotateCcw, Share2, ShieldCheck } from 'lucide-react';
 import { FlexComparison } from './components/FlexComparison';
 import { InputForm } from './components/InputForm';
 import { PolicyDisclaimer } from './components/PolicyDisclaimer';
 import { ResultSummary } from './components/ResultSummary';
+import { RuleVerifyModal } from './components/RuleVerifyModal';
 import { SharePosterModal } from './components/SharePosterModal';
 import { calculatePensionReport } from './domain/pensionEngine';
 import { usePersistedCalculator } from './hooks/usePersistedCalculator';
@@ -12,6 +13,7 @@ import { formatCny } from './utils/format';
 export function App() {
   const { input, updateField, resetToDefaults } = usePersistedCalculator();
   const [shareOpen, setShareOpen] = useState(false);
+  const [ruleVerifyOpen, setRuleVerifyOpen] = useState(false);
 
   const report = useMemo(() => calculatePensionReport(input), [input]);
 
@@ -39,7 +41,17 @@ export function App() {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setRuleVerifyOpen(true)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-100 sm:px-3"
+              title="导出计算规则供外部 AI Agent 校验"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>AI 校验</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setShareOpen(true)}
@@ -93,7 +105,7 @@ export function App() {
               />
             )}
 
-            <PolicyDisclaimer />
+            <PolicyDisclaimer onOpenRuleVerify={() => setRuleVerifyOpen(true)} />
           </div>
         </div>
       </main>
@@ -144,6 +156,14 @@ export function App() {
       <SharePosterModal
         open={shareOpen}
         onClose={() => setShareOpen(false)}
+        input={input}
+        report={report}
+      />
+
+      {/* Rule Verification Export Modal for External AI Agents */}
+      <RuleVerifyModal
+        open={ruleVerifyOpen}
+        onClose={() => setRuleVerifyOpen(false)}
         input={input}
         report={report}
       />

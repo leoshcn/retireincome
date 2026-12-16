@@ -1,11 +1,27 @@
-import { Info } from 'lucide-react';
+import { Info, ShieldCheck } from 'lucide-react';
 
-export function PolicyDisclaimer() {
+interface PolicyDisclaimerProps {
+  onOpenRuleVerify?: () => void;
+}
+
+export function PolicyDisclaimer({ onOpenRuleVerify }: PolicyDisclaimerProps) {
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 text-xs leading-relaxed text-slate-600 shadow-xs">
-      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800">
-        <Info className="h-4 w-4 text-blue-600" />
-        <span>测算口径与免责说明</span>
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-sm font-semibold text-slate-800">
+          <Info className="h-4 w-4 text-blue-600" />
+          <span>测算口径与免责说明</span>
+        </div>
+        {onOpenRuleVerify && (
+          <button
+            type="button"
+            onClick={onOpenRuleVerify}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-100"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>用 AI 校验规则</span>
+          </button>
+        )}
       </div>
       <ul className="list-disc space-y-1.5 pl-4">
         <li>
