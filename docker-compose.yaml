@@ -1,0 +1,7 @@
+services:
+  retireincome:
+    image: ghcr.io/leoshcn/retireincome:${IMAGE_TAG:-latest}
+    container_name: retireincome-web
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
